@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 면담 도구 카드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;700;900&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .active-card { display: block; animation: fadeIn 0.4s ease-out; }
+        .hidden-card { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .gradient-blue { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-purple { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="max-w-xl w-full">
+        <!-- 상단 탭 메뉴 -->
+        <div class="flex mb-8 bg-white/80 backdrop-blur rounded-2xl p-1.5 shadow-lg border border-slate-200">
+            <button onclick="showCard(1)" id="tab1" class="flex-1 py-4 rounded-xl font-bold transition-all bg-indigo-600 text-white shadow-md">
+                <i class="fa-solid fa-book-open mr-2"></i>이론 설명
+            </button>
+            <button onclick="showCard(2)" id="tab2" class="flex-1 py-4 rounded-xl font-bold transition-all text-slate-500 hover:bg-slate-100">
+                <i class="fa-solid fa-comment-dots mr-2"></i>성찰 질문
+            </button>
+        </div>
+
+        <!-- [카드 1] 자기결정성 이론 설명 -->
+        <div id="card1" class="active-card bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-slate-100">
+            <div class="p-10 md:p-12">
+                <header class="text-center mb-10">
+                    <div class="inline-block px-4 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold mb-4 tracking-widest uppercase">Self-Determination Theory</div>
+                    <h1 class="text-3xl font-black text-slate-800 mb-2 leading-tight">마음의 성장을 돕는<br><span class="text-indigo-600">3가지 영양소</span></h1>
+                    <p class="text-slate-400 text-sm mt-3 font-medium">에드워드 데시 & 리처드 라이언</p>
+                    <div class="w-16 h-1.5 bg-indigo-600 mx-auto mt-6 rounded-full"></div>
+                </header>
+
+                <div class="space-y-5">
+                    <!-- 자율성 -->
+                    <div class="group flex items-center p-6 bg-slate-50 rounded-3xl border border-transparent hover:border-indigo-200 hover:bg-indigo-50/30 transition-all">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-md mr-5 text-indigo-500 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-hand-pointer text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-800 text-lg">자율성 <span class="text-xs font-medium text-slate-400 ml-1">Autonomy</span></h3>
+                            <p class="text-indigo-600 font-extrabold text-sm mb-1">"내 삶의 주인은 나!"</p>
+                            <p class="text-sm text-slate-500">스스로 선택하고 결정하고 있다는 감각</p>
+                        </div>
+                    </div>
+                    <!-- 유능감 -->
+                    <div class="group flex items-center p-6 bg-slate-50 rounded-3xl border border-transparent hover:border-emerald-200 hover:bg-emerald-50/30 transition-all">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-md mr-5 text-emerald-500 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bolt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-800 text-lg">유능감 <span class="text-xs font-medium text-slate-400 ml-1">Competence</span></h3>
+                            <p class="text-emerald-600 font-extrabold text-sm mb-1">"나는 할 수 있어!"</p>
+                            <p class="text-sm text-slate-500">무언가를 잘 해낼 수 있다는 스스로의 믿음</p>
+                        </div>
+                    </div>
+                    <!-- 관계성 -->
+                    <div class="group flex items-center p-6 bg-slate-50 rounded-3xl border border-transparent hover:border-rose-200 hover:bg-rose-50/30 transition-all">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-md mr-5 text-rose-500 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-heart text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-800 text-lg">관계성 <span class="text-xs font-medium text-slate-400 ml-1">Relatedness</span></h3>
+                            <p class="text-rose-600 font-extrabold text-sm mb-1">"우리는 연결되어 있어!"</p>
+                            <p class="text-sm text-slate-500">타인과 따뜻하게 연결되고 싶은 욕구</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 py-4 text-center">
+                <p class="text-slate-400 text-[11px] font-medium tracking-tighter">2026 SEMESTER 1 | STUDENT COUNSELING TOOL</p>
+            </div>
+        </div>
+
+        <!-- [카드 2] 성찰 질문 -->
+        <div id="card2" class="hidden-card bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-slate-100">
+            <div class="p-10 md:p-12">
+                <header class="text-center mb-12">
+                    <div class="inline-block px-4 py-1 bg-purple-50 text-purple-600 rounded-full text-xs font-bold mb-4 tracking-widest uppercase">Reflection Questions</div>
+                    <h1 class="text-3xl font-black text-slate-800 mb-2 leading-tight">나를 더 깊이 이해하는<br><span class="text-purple-600">성찰 질문</span></h1>
+                    <p class="text-slate-400 text-sm mt-3 font-medium">잠시 멈춰 내 마음의 소리를 들어보세요</p>
+                    <div class="w-16 h-1.5 bg-purple-600 mx-auto mt-6 rounded-full"></div>
+                </header>
+
+                <div class="space-y-10">
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 gradient-purple text-white rounded-xl flex items-center justify-center text-sm font-black shadow-lg">1</div>
+                        <h3 class="font-black text-slate-800 text-lg mb-3">관점 바꾸기 <span class="text-xs font-medium text-slate-400 ml-1">Weakness to Strength</span></h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed">
+                            그동안 <strong>'약점'</strong>이나 <strong>'결함'</strong>이라고 믿어왔던 특징을 <strong>'창조적 유능감'</strong>의 렌즈로 본다면, 어떤 <strong>강점</strong>이 될 수 있을까요?
+                        </p>
+                    </div>
+
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-0 w-8 h-8 gradient-blue text-white rounded-xl flex items-center justify-center text-sm font-black shadow-lg">2</div>
+                        <h3 class="font-black text-slate-800 text-lg mb-3">오늘의 작은 선택 <span class="text-xs font-medium text-slate-400 ml-1">Small Action</span></h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed">
+                            세 가지 영양소 중 지금 가장 필요한 것은 무엇인가요? 그것을 위해 오늘 내가 <strong>스스로 결정할 수 있는 작은 행동 하나</strong>는 무엇인가요?
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-800 py-4 text-center">
+                <p class="text-slate-400 text-[11px] font-medium tracking-tighter">2026 SEMESTER 1 | STUDENT COUNSELING TOOL</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showCard(num) {
+            const c1 = document.getElementById('card1');
+            const c2 = document.getElementById('card2');
+            const t1 = document.getElementById('tab1');
+            const t2 = document.getElementById('tab2');
+
+            if (num === 1) {
+                c1.classList.replace('hidden-card', 'active-card');
+                c2.classList.replace('active-card', 'hidden-card');
+                t1.className = "flex-1 py-4 rounded-xl font-bold transition-all bg-indigo-600 text-white shadow-md";
+                t2.className = "flex-1 py-4 rounded-xl font-bold transition-all text-slate-500 hover:bg-slate-100";
+            } else {
+                c2.classList.replace('hidden-card', 'active-card');
+                c1.classList.replace('active-card', 'hidden-card');
+                t2.className = "flex-1 py-4 rounded-xl font-bold transition-all bg-purple-600 text-white shadow-md";
+                t1.className = "flex-1 py-4 rounded-xl font-bold transition-all text-slate-500 hover:bg-slate-100";
+            }
+        }
+    </script>
+</body>
+</html>
